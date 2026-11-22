@@ -17,7 +17,7 @@ public class PlayerController : MonoBehaviour
     private Transform cameraTransform;
     private float verticalVelocity;
 
-    private void Awake()
+    void Awake()
     {
         controller = GetComponent<CharacterController>();
         animator = GetComponentInChildren<Animator>();
@@ -26,7 +26,7 @@ public class PlayerController : MonoBehaviour
             cameraTransform = Camera.main.transform;
     }
 
-    private void Update()
+    void Update()
     {
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null) return;
