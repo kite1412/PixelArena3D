@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(AttackController))]
 public class PlayerController : MonoBehaviour
 {
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
@@ -13,6 +14,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float gravity = -9.81f;
 
     private CharacterController controller;
+    private AttackController attackController;
     private Animator animator;
     private Transform cameraTransform;
     private float verticalVelocity;
@@ -20,6 +22,7 @@ public class PlayerController : MonoBehaviour
     void Awake()
     {
         controller = GetComponent<CharacterController>();
+        attackController = GetComponent<AttackController>();
         animator = GetComponentInChildren<Animator>();
 
         if (Camera.main != null)
@@ -109,6 +112,7 @@ public class PlayerController : MonoBehaviour
         }
 
         if (isAttackPressed && !isAttacking)
-            animator.SetTrigger(AttackHash);
+            if (attackController.ExecuteAttack(transform.position))
+                animator.SetTrigger(AttackHash);
     }
 }

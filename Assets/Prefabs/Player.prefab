@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 7777348309152022342}
   - component: {fileID: 3324097319471425295}
   - component: {fileID: 8269157483780893805}
+  - component: {fileID: -370730332964151339}
+  - component: {fileID: 8540776426685993530}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -75,6 +77,35 @@ MonoBehaviour:
   runSpeed: 4
   rotationSpeed: 10
   gravity: -9.81
+--- !u!114 &-370730332964151339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6508909326538714641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ae9fdd6987744f6cb1ad8a13f2f7cae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackController
+  attackData: {fileID: 11400000, guid: 9a72be04228a34cbb94cd4d1a5d94253, type: 2}
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &8540776426685993530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6508909326538714641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d002d753e88944b74b343b75b1fe7b16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1001 &4973586356779804007
 PrefabInstance:
   m_ObjectHideFlags: 0
