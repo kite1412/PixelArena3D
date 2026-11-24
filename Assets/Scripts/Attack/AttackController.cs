@@ -24,7 +24,7 @@ public class AttackController : MonoBehaviour
 
         Collider[] hitColliders = Physics.OverlapBox(
             center,
-            new Vector3(attackData.width / 2f, attackData.height / 2f, attackData.range / 2f),
+            new Vector3(attackData.width, attackData.height, attackData.range) / 2f,
             Quaternion.LookRotation(position),
             targetLayer);
 
@@ -39,5 +39,15 @@ public class AttackController : MonoBehaviour
         nextAttackTime = Time.time + attackData.cooldown;
 
         return true;
+    }
+
+    void OnDrawGizmos()
+    {
+        Vector3 center = transform.position +
+            Vector3.up * (attackData.height / 2f) +
+            Vector3.forward * (attackData.range / 2f);
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube(center, new Vector3(attackData.width, attackData.height, attackData.range));
     }
 }
