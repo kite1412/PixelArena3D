@@ -4,9 +4,9 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
 {
-    private static readonly int SpeedHash =
-        Animator.StringToHash("Speed");
-
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    private static readonly int AttackHash = Animator.StringToHash("Attack");
+    
     [SerializeField] private float walkSpeed = 2f;
     [SerializeField] private float runSpeed = 4f;
     [SerializeField] private float rotationSpeed = 10f;
@@ -61,8 +61,7 @@ public class PlayerController : MonoBehaviour
             right.Normalize();
         }
 
-        Vector3 direction =
-            forward * input.y + right * input.x;
+        Vector3 direction = forward * input.y + right * input.x;
 
         direction = Vector3.ClampMagnitude(direction, 1f);
 
@@ -86,14 +85,21 @@ public class PlayerController : MonoBehaviour
         Vector3 velocity = direction * speed;
         velocity.y = verticalVelocity;
 
-        controller.Move(velocity * Time.deltaTime);
+        bool isAttacking = animator.GetCurrentAnimatorStateInfo(0).IsName("Attacking") ||
+            (
+                animator.IsInTransition(0) &&
+                animator.GetNextAnimatorStateInfo(0).IsName("Attacking")
+            );
+        bool isAttackPressed = keyboard.spaceKey.wasPressedThisFrame;
 
-        float animationSpeed = !isMoving
-            ? 0f
-            : isRunning ? 1f : 0.5f;
-
-        if (animator != null)
+        if (!isAttacking && !isAttackPressed)
         {
+            controller.Move(velocity * Time.deltaTime);
+
+            float animationSpeed = !isMoving
+                ? 0f
+                : isRunning ? 1f : 0.5f;
+
             animator.SetFloat(
                 SpeedHash,
                 animationSpeed,
@@ -101,5 +107,8 @@ public class PlayerController : MonoBehaviour
                 Time.deltaTime
             );
         }
+
+        if (isAttackPressed && !isAttacking)
+            animator.SetTrigger(AttackHash);
     }
 }
