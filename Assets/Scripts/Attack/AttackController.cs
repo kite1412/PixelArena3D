@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AttackController : MonoBehaviour
 {
-    [SerializeField] private AttackData attackData;
+    public AttackData attackData;
     [SerializeField] private LayerMask targetLayer;
 
     private float nextAttackTime = 0f;
