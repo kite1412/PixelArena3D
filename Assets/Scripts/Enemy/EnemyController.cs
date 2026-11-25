@@ -1,8 +1,19 @@
+using System;
 using UnityEngine;
 
+[RequireComponent(typeof(Health))]
 public class EnemyController : MonoBehaviour
 {
     [SerializeField] private EnemyData enemyData;
+
+    private Health health;
+
+    public Action<EnemyController> OnDeath;
+
+    void Awake()
+    {
+        health = GetComponent<Health>();
+    }
 
     void Start()
     {
@@ -13,5 +24,10 @@ public class EnemyController : MonoBehaviour
     void Update()
     {
         
+    }
+
+    void OnDestroy()
+    {
+        OnDeath?.Invoke(this);
     }
 }
