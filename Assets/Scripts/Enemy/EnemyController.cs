@@ -7,11 +7,14 @@ using UnityEngine.AI;
 [RequireComponent(typeof(AttackController))]
 public class EnemyController : MonoBehaviour
 {
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+
     [SerializeField] private EnemyData enemyData;
 
     private Health health;
     private NavMeshAgent navMeshAgent;
     private AttackController attackController;
+    private Animator animator;
 
     private Vector3 lastTargetDirection;
     private float nextAttackTime = 0f;
@@ -23,6 +26,7 @@ public class EnemyController : MonoBehaviour
         health = GetComponent<Health>();
         navMeshAgent = GetComponent<NavMeshAgent>();
         attackController = GetComponent<AttackController>();
+        animator = GetComponentInChildren<Animator>();
 
         navMeshAgent.stoppingDistance = attackController.attackData.range;
     }
@@ -40,6 +44,12 @@ public class EnemyController : MonoBehaviour
 
         navMeshAgent.isStopped = !shouldMove;
 
+        animator.SetFloat(
+            SpeedHash, 
+            shouldMove ? 1f : 0f,
+            0.1f,
+            Time.deltaTime);
+
         if (shouldMove)
         {
             nextAttackTime = 0f;
@@ -55,7 +65,7 @@ public class EnemyController : MonoBehaviour
                     nextAttackTime = Time.time + attackController.attackData.cooldown;
                 }
             }
-            else 
+            else
                 nextAttackTime = Time.time + attackController.attackData.cooldown;
         }
     }
