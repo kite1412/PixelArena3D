@@ -66,6 +66,8 @@ GameObject:
   - component: {fileID: 930858374234357140}
   - component: {fileID: 3376147197218956227}
   - component: {fileID: -6213793152510721695}
+  - component: {fileID: 44937824066681296}
+  - component: {fileID: -4568839350834969650}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Untagged
@@ -119,7 +121,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3995360337434172605}
-  m_Enabled: 0
+  m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
@@ -147,3 +149,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+--- !u!114 &44937824066681296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3995360337434172605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ae9fdd6987744f6cb1ad8a13f2f7cae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackController
+  attackData: {fileID: 0}
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 128
+--- !u!114 &-4568839350834969650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3995360337434172605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c70548c6340574a62b77160d6bd987f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
+  enemyData: {fileID: 0}
+  targetPosition: {x: 0, y: 0, z: 0}

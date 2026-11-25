@@ -4,6 +4,7 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] EnemyData[] enemies;
+    [SerializeField] private Transform target;
     [SerializeField] private float spawnInterval = 5.0f;
 
     private BoxCollider spawnArea;
@@ -32,10 +33,17 @@ public class EnemySpawner : MonoBehaviour
 
     void Update()
     {
-        if (Time.time >= nextSpawnTime && spawnEnabled)
+        if (target != null)
         {
-            SpawnEnemy();
-            nextSpawnTime = Time.time + spawnInterval;
+            if (Time.time >= nextSpawnTime && spawnEnabled)
+            {
+                SpawnEnemy();
+                nextSpawnTime = Time.time + spawnInterval;
+            }
+
+            foreach (var enemyController in enemyControllers)
+                if (enemyController != null)
+                    enemyController.targetPosition = target.position;
         }
     }
 
@@ -78,6 +86,7 @@ public class EnemySpawner : MonoBehaviour
         if (enemy.TryGetComponent(out EnemyController enemyController))
         {
             enemyControllers.Add(enemyController);
+            enemyController.targetPosition = target.position;
             enemyController.OnDeath += OnEnemyDeath;
         }
     }
@@ -85,5 +94,7 @@ public class EnemySpawner : MonoBehaviour
     private void OnEnemyDeath(EnemyController controller)
     {
         enemyControllers.Remove(controller);
+
+        controller.OnDeath -= OnEnemyDeath;
     }
 }

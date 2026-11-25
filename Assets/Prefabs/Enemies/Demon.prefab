@@ -12,6 +12,14 @@ PrefabInstance:
       propertyPath: maxHealth
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: -4568839350834969650, guid: 0ccb2e30c0bd9437d846cf4d3c2d257e, type: 3}
+      propertyPath: enemyData
+      value: 
+      objectReference: {fileID: 11400000, guid: ff9331d9ba9b54313b74ddc66e7469eb, type: 2}
+    - target: {fileID: 44937824066681296, guid: 0ccb2e30c0bd9437d846cf4d3c2d257e, type: 3}
+      propertyPath: attackData
+      value: 
+      objectReference: {fileID: 11400000, guid: 453a501d11d254a1d929a38dde4cb44a, type: 2}
     - target: {fileID: 1062322702544814725, guid: 0ccb2e30c0bd9437d846cf4d3c2d257e, type: 3}
       propertyPath: m_Materials.Array.size
       value: 0

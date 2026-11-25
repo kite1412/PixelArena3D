@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ea150ce316484a949f080ece02d5efb, type: 3}
   m_Name: Demon
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  stringName: Enemy
+  stringName: Demon
   health: 20
   speed: 1
   height: 2
