@@ -11,10 +11,10 @@ public class AttackController : MonoBehaviour
     /// Executes an attack relative to the current position.
     /// </summary>
     /// <param name="position">The world position of the attack trigger</param>
-    /// <returns>Whether attack is executed or not</returns>
-    public bool ExecuteAttack(Vector3 position)
+    /// <returns>Total number of targets hit</returns>
+    public int ExecuteAttack(Vector3 position)
     {
-        if ((nextAttackTime + attackData.cooldown) > Time.time) return false;
+        if ((nextAttackTime + attackData.cooldown) > Time.time) return 0;
 
         Vector3 center = position +
             Vector3.up * (attackData.height / 2f) +
@@ -36,7 +36,7 @@ public class AttackController : MonoBehaviour
 
         nextAttackTime = Time.time + attackData.cooldown;
 
-        return true;
+        return hitColliders.Length;
     }
 
     void OnDrawGizmos()

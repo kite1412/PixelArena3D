@@ -30,6 +30,7 @@ public class EnemyController : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
 
         navMeshAgent.stoppingDistance = attackController.attackData.range;
+        health.MaxHealth = enemyData.health;
     }
 
     void Update()

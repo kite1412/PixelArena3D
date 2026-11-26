@@ -121,8 +121,11 @@ public class PlayerController : MonoBehaviour
         }
 
         if (isAttackPressed && !isAttacking)
-            if (attackController.ExecuteAttack(transform.position))
-                animator.SetTrigger(AttackHash);
+        {
+            int totalTargetsHit = attackController.ExecuteAttack(transform.position);
+            Debug.Log($"Player attacked and hit {totalTargetsHit} targets.");
+            animator.SetTrigger(AttackHash);
+        }
     }
 
     private void OnHealthChanged(float newHealth)
