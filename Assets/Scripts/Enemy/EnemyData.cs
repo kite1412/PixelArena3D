@@ -4,7 +4,7 @@ using UnityEngine;
 public class EnemyData : ScriptableObject
 {
     public string stringName = "Enemy";
-    public int health = 20;
+    public float health = 20f;
     public float speed = 1f;
     public float height = 2f;
     public float width = 2f;

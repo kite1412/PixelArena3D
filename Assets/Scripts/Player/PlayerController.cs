@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(AttackController))]
+[RequireComponent(typeof(Health))]
 public class PlayerController : MonoBehaviour
 {
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
@@ -15,6 +16,7 @@ public class PlayerController : MonoBehaviour
 
     private CharacterController controller;
     private AttackController attackController;
+    private Health health;
     private Animator animator;
     private Transform cameraTransform;
     private float verticalVelocity;
@@ -23,10 +25,18 @@ public class PlayerController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         attackController = GetComponent<AttackController>();
+        health = GetComponent<Health>();
         animator = GetComponentInChildren<Animator>();
 
         if (Camera.main != null)
             cameraTransform = Camera.main.transform;
+    }
+
+    void Start()
+    {
+        GameManager.Instance.PlayerMaxHealth = health.MaxHealth;
+
+        health.OnHealthChanged += OnHealthChanged;
     }
 
     void Update()
@@ -107,12 +117,17 @@ public class PlayerController : MonoBehaviour
                 SpeedHash,
                 animationSpeed,
                 0.1f,
-                Time.deltaTime
-            );
+                Time.deltaTime);
         }
 
         if (isAttackPressed && !isAttacking)
             if (attackController.ExecuteAttack(transform.position))
                 animator.SetTrigger(AttackHash);
+    }
+
+    private void OnHealthChanged(float newHealth)
+    {
+        Debug.Log($"Player health changed: {newHealth}");
+        GameManager.Instance.ChangePlayerHealth(newHealth);
     }
 }

@@ -3,19 +3,23 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    [SerializeField] private float maxHealth = 100f;
+    public float MaxHealth = 100f;
+
     private float currentHealth;
+
+    public event Action<float> OnHealthChanged;
 
     void Start()
     {
-        currentHealth = maxHealth;
+        currentHealth = MaxHealth;
     }
 
     public void TakeDamage(float damage)
     {
-        currentHealth -= damage;
+        currentHealth = Mathf.Clamp(currentHealth - damage, 0, MaxHealth);
+        OnHealthChanged?.Invoke(currentHealth);
 
-        if (currentHealth <= 0)
+        if (currentHealth == 0)
         {
             Die();
         }

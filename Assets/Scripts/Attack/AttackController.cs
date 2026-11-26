@@ -20,8 +20,6 @@ public class AttackController : MonoBehaviour
             Vector3.up * (attackData.height / 2f) +
             Vector3.forward * (attackData.range / 2f);
 
-            Debug.Log("Attack center: " + center);
-
         Collider[] hitColliders = Physics.OverlapBox(
             center,
             new Vector3(attackData.width, attackData.height, attackData.range) / 2f,
