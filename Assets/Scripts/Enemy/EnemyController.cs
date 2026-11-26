@@ -8,6 +8,7 @@ using UnityEngine.AI;
 public class EnemyController : MonoBehaviour
 {
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    private static readonly int AttackHash = Animator.StringToHash("Attack");
 
     [SerializeField] private EnemyData enemyData;
 
@@ -61,6 +62,7 @@ public class EnemyController : MonoBehaviour
             {
                 if (Time.time >= nextAttackTime)
                 {
+                    animator.SetTrigger(AttackHash);
                     attackController.ExecuteAttack(currentPosition + lastTargetDirection * navMeshAgent.stoppingDistance);
                     nextAttackTime = Time.time + attackController.attackData.cooldown;
                 }

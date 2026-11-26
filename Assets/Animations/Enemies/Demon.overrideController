@@ -9,7 +9,9 @@ AnimatorOverrideController:
   m_Name: Demon
   m_Controller: {fileID: 9100000, guid: bbc8bd85ecfa448518597bc50cbb2ea1, type: 2}
   m_Clips:
-  - m_OriginalClip: {fileID: -3100369314251171874, guid: 74d62211ec39f483f81f03b23ce93d97, type: 3}
+  - m_OriginalClip: {fileID: 7400000, guid: 7b9ec174d94fc4c07bb8c7440058c647, type: 2}
+    m_OverrideClip: {fileID: 278171248096860724, guid: 74d62211ec39f483f81f03b23ce93d97, type: 3}
+  - m_OriginalClip: {fileID: 7400000, guid: 9e33e34b11b7643a88479cb1ddc7c8a9, type: 2}
     m_OverrideClip: {fileID: -3100369314251171874, guid: 74d62211ec39f483f81f03b23ce93d97, type: 3}
-  - m_OriginalClip: {fileID: 2667949614841947897, guid: 74d62211ec39f483f81f03b23ce93d97, type: 3}
+  - m_OriginalClip: {fileID: 7400000, guid: af75722bb51594eb883704ca1b0aa0d0, type: 2}
     m_OverrideClip: {fileID: 2667949614841947897, guid: 74d62211ec39f483f81f03b23ce93d97, type: 3}
