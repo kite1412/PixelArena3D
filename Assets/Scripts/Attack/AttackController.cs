@@ -7,6 +7,7 @@ public class AttackController : MonoBehaviour
     public AttackData attackData;
     [SerializeField] private LayerMask targetLayer;
 
+    public bool CanAttack => (nextAttackTime + attackData.cooldown) <= Time.time;
     private float nextAttackTime = 0f;
 
     /// <summary>
@@ -16,7 +17,7 @@ public class AttackController : MonoBehaviour
     /// <returns>Total number of targets hit</returns>
     public int ExecuteAttack(Vector3 position)
     {
-        if ((nextAttackTime + attackData.cooldown) > Time.time) return 0;
+        if (!CanAttack) return 0;
 
         Vector3 center = position +
             Vector3.up * (attackData.height / 2f) +

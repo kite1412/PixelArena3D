@@ -120,7 +120,7 @@ public class PlayerController : MonoBehaviour
                 Time.deltaTime);
         }
 
-        if (isAttackPressed && !isAttacking)
+        if (isAttackPressed && !isAttacking && attackController.CanAttack)
         {
             int totalTargetsHit = attackController.ExecuteAttack(transform.position);
             Debug.Log($"Player attacked and hit {totalTargetsHit} targets.");
