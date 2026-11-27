@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class AttackController : MonoBehaviour
 {
+    private static readonly float zOffsetFactor = 0.5f;
+
     public AttackData attackData;
     [SerializeField] private LayerMask targetLayer;
 
@@ -18,12 +20,12 @@ public class AttackController : MonoBehaviour
 
         Vector3 center = position +
             Vector3.up * (attackData.height / 2f) +
-            Vector3.forward * (attackData.range / 2f);
+            new Vector3(0, 0, zOffsetFactor) * (attackData.range / 2f);
 
         Collider[] hitColliders = Physics.OverlapBox(
             center,
-            new Vector3(attackData.width, attackData.height, attackData.range) / 2f,
-            Quaternion.LookRotation(position),
+            new Vector3(attackData.width, attackData.height, attackData.range + zOffsetFactor) / 2f,
+            Quaternion.LookRotation(transform.forward),
             targetLayer);
 
         foreach (Collider target in hitColliders)
@@ -43,9 +45,11 @@ public class AttackController : MonoBehaviour
     {
         Vector3 center = transform.position +
             Vector3.up * (attackData.height / 2f) +
-            Vector3.forward * (attackData.range / 2f);
+            new Vector3(0, 0, zOffsetFactor) * (attackData.range / 2f);
 
         Gizmos.color = Color.red;
-        Gizmos.DrawWireCube(center, new Vector3(attackData.width, attackData.height, attackData.range));
+        Gizmos.DrawWireCube(
+            center, 
+            new Vector3(attackData.width, attackData.height, attackData.range + zOffsetFactor));
     }
 }

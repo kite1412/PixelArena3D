@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1866e584806bb4f3cb06f2d5812eb431, type: 3}
   m_Name: Demon
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
-  damage: 10
+  damage: 5
   range: 2
   width: 2
   height: 2
