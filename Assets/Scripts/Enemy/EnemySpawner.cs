@@ -1,11 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] EnemyData[] enemies;
     [SerializeField] private Transform target;
     [SerializeField] private float spawnInterval = 5.0f;
+
+    [Header("Spawn Area Settings")]
+    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private float raycastHeight = 100f;
+    [SerializeField] private float navMeshSampleRadius = 2f;
 
     private BoxCollider spawnArea;
     private bool spawnEnabled = true;
@@ -37,7 +43,7 @@ public class EnemySpawner : MonoBehaviour
         {
             if (Time.time >= nextSpawnTime && spawnEnabled)
             {
-                SpawnEnemy();
+                if (!SpawnEnemy()) return;
                 nextSpawnTime = Time.time + spawnInterval;
             }
 
@@ -47,40 +53,28 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    private void SpawnEnemy()
+    private bool SpawnEnemy()
     {
-        int direction = Random.Range(0, 4);
-        float x, z = 0f;
-
-        switch (direction)
-        {
-            case 0: // Top
-                x = Random.Range(spawnArea.bounds.min.x, spawnArea.bounds.max.x);
-                z = spawnArea.bounds.max.z;
-                break;
-            case 1: // Bottom
-                x = Random.Range(spawnArea.bounds.min.x, spawnArea.bounds.max.x);
-                z = spawnArea.bounds.min.z;
-                break;
-            case 2: // Left
-                x = spawnArea.bounds.min.x;
-                z = Random.Range(spawnArea.bounds.min.z, spawnArea.bounds.max.z);
-                break;
-            case 3: // Right
-                x = spawnArea.bounds.max.x;
-                z = Random.Range(spawnArea.bounds.min.z, spawnArea.bounds.max.z);
-                break;
-            default:
-                x = Random.Range(spawnArea.bounds.min.x, spawnArea.bounds.max.x);
-                z = spawnArea.bounds.max.z;
-                break;
-        }
-
+        Vector3 randomPosition = GetRandomSpawnPosition();
+        Vector3 rayOrigin = randomPosition + Vector3.up * raycastHeight;
         EnemyData enemyData = enemies[Random.Range(0, enemies.Length)];
+
+        if (!Physics.Raycast(
+            rayOrigin, 
+            Vector3.down, 
+            out RaycastHit hit, 
+            raycastHeight * 2f, 
+            groundLayer)) return false;
+
+        if (!NavMesh.SamplePosition(
+            hit.point, 
+            out NavMeshHit navHit, 
+            navMeshSampleRadius, 
+            NavMesh.AllAreas)) return false;
 
         GameObject enemy = Instantiate(
             enemyData.prefab, 
-            new Vector3(x, spawnArea.bounds.max.y, z), 
+            navHit.position, 
             Quaternion.identity);
 
         if (enemy.TryGetComponent(out EnemyController enemyController))
@@ -89,6 +83,22 @@ public class EnemySpawner : MonoBehaviour
             enemyController.targetPosition = target.position;
             enemyController.OnDeath += OnEnemyDeath;
         }
+
+        return true;
+    }
+
+    private Vector3 GetRandomSpawnPosition()
+    {
+        Vector3 center = spawnArea.center;
+        Vector3 size = spawnArea.size;
+
+        Vector3 localPosition = new Vector3(
+            center.x + Random.Range(-size.x / 2f, size.x / 2f),
+            center.y,
+            center.z + Random.Range(-size.z / 2f, size.z / 2f)
+        );
+
+        return spawnArea.transform.TransformPoint(localPosition);
     }
 
     private void OnEnemyDeath(EnemyController controller)
