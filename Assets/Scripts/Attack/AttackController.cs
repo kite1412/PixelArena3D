@@ -21,10 +21,9 @@ public class AttackController : MonoBehaviour
 
         Vector3 center = position +
             Vector3.up * (attackData.height / 2f) +
-            new Vector3(0, 0, zOffsetFactor) * (attackData.range / 2f);
-
+            Vector3.forward * (attackData.range / 2f);
         Collider[] hitColliders = Physics.OverlapBox(
-            center,
+            center - new Vector3(0, 0, zOffsetFactor),
             new Vector3(attackData.width, attackData.height, attackData.range + zOffsetFactor) / 2f,
             Quaternion.LookRotation(transform.forward),
             targetLayer);
@@ -42,15 +41,29 @@ public class AttackController : MonoBehaviour
         return hitColliders.Length;
     }
 
-    void OnDrawGizmos()
+    private void OnDrawGizmos()
     {
         Vector3 center = transform.position +
             Vector3.up * (attackData.height / 2f) +
-            new Vector3(0, 0, zOffsetFactor) * (attackData.range / 2f);
+            Vector3.forward * (attackData.range / 2f);
+        Vector3 halfExtents = new Vector3(
+            attackData.width,
+            attackData.height,
+            attackData.range + zOffsetFactor
+        ) / 2f;
 
         Gizmos.color = Color.red;
+        Gizmos.matrix = Matrix4x4.TRS(
+            center - new Vector3(0, 0, zOffsetFactor),
+            Quaternion.LookRotation(transform.forward),
+            Vector3.one
+        );
+
         Gizmos.DrawWireCube(
-            center, 
-            new Vector3(attackData.width, attackData.height, attackData.range + zOffsetFactor));
+            Vector3.zero,
+            halfExtents * 2f
+        );
+
+        Gizmos.matrix = Matrix4x4.identity;
     }
 }
