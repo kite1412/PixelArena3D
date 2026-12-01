@@ -16,9 +16,12 @@ public class UIManager : MonoBehaviour
 
     private void UpdateHealthBar(float newHealth)
     {
-        float healthPercentage = Mathf.Clamp01(newHealth / GameManager.Instance.PlayerMaxHealth);
         Vector2 newSize = healthBarFill.rectTransform.sizeDelta;
-        newSize.x = initialHealthBarFillWidth * healthPercentage;
+        float health = HealthBarUtil.UpdateHealthBar(newHealth, 
+            GameManager.Instance.PlayerMaxHealth, 
+            initialHealthBarFillWidth);
+        
+        newSize.x = health;
 
         healthBarFill.rectTransform.sizeDelta = newSize;
     }

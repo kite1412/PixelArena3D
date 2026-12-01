@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Health))]
 [RequireComponent(typeof(NavMeshAgent))]
@@ -18,9 +19,11 @@ public class EnemyController : MonoBehaviour
     private AttackController attackController;
     private Animator animator;
     private CapsuleCollider collider;
+    private Canvas healthBarCanvas;
 
-    private Vector3 lastTargetDirection;
     private float nextAttackTime = 0f;
+    private Vector3 lastTargetDirection;
+    private Image healthBarFill;
     public Vector3 targetPosition;
     public Action<EnemyController> OnDeath;
 
@@ -37,18 +40,24 @@ public class EnemyController : MonoBehaviour
 
         collider.height = enemyData.height;
         collider.radius = enemyData.height;
-        collider.center = new Vector3(0f, enemyData.height, 0f);
+        collider.center = new Vector3(0f, enemyData.height, 0f);        
     }
 
     void Start()
     {
         Bounds colliderBounds = collider.bounds;
-        Canvas canvas = transform.Find("HealthBar").GetComponentInChildren<Canvas>();
+        healthBarCanvas = transform.Find("HealthBar").GetComponentInChildren<Canvas>();
 
-        if (canvas.TryGetComponent(out RectTransform rectTransform))
+        if (healthBarCanvas.TryGetComponent(out RectTransform rectTransform))
+        {
             rectTransform.position = new Vector3(colliderBounds.center.x - rectTransform.sizeDelta.x / 2f, 
                 colliderBounds.max.y + 0.2f, 
                 colliderBounds.center.z);
+
+            healthBarFill = rectTransform.Find("Health").GetComponentInChildren<Image>();
+
+            health.OnHealthChanged += OnHealthChanged;
+        }
     }
 
     void Update()
@@ -94,5 +103,20 @@ public class EnemyController : MonoBehaviour
     void OnDestroy()
     {
         OnDeath?.Invoke(this);
+    }
+
+    private void OnHealthChanged(float newHealth)
+    {
+        if (healthBarFill != null)
+        {
+            float health = HealthBarUtil.UpdateHealthBar(newHealth, 
+                enemyData.health, 
+                healthBarFill.rectTransform.sizeDelta.x);
+
+            Vector2 newSize = healthBarFill.rectTransform.sizeDelta;
+            newSize.x = health;
+
+            healthBarFill.rectTransform.sizeDelta = newSize;
+        }
     }
 }
