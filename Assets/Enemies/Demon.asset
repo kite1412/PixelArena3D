@@ -15,6 +15,6 @@ MonoBehaviour:
   stringName: Demon
   health: 20
   speed: 1
-  height: 2
-  width: 2
+  height: 1
+  width: 1
   prefab: {fileID: 2546843968888136613, guid: e643d9353c0154ed1a48c9694af4b5b6, type: 3}

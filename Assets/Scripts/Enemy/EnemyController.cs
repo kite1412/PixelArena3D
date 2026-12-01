@@ -5,17 +5,19 @@ using UnityEngine.AI;
 [RequireComponent(typeof(Health))]
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(AttackController))]
+[RequireComponent(typeof(CapsuleCollider))]
 public class EnemyController : MonoBehaviour
 {
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
 
-    [SerializeField] private EnemyData enemyData;
+    public EnemyData enemyData;
 
     private Health health;
     private NavMeshAgent navMeshAgent;
     private AttackController attackController;
     private Animator animator;
+    private CapsuleCollider collider;
 
     private Vector3 lastTargetDirection;
     private float nextAttackTime = 0f;
@@ -28,9 +30,25 @@ public class EnemyController : MonoBehaviour
         navMeshAgent = GetComponent<NavMeshAgent>();
         attackController = GetComponent<AttackController>();
         animator = GetComponentInChildren<Animator>();
+        collider = GetComponent<CapsuleCollider>();
 
         navMeshAgent.stoppingDistance = attackController.attackData.range;
         health.MaxHealth = enemyData.health;
+
+        collider.height = enemyData.height;
+        collider.radius = enemyData.height;
+        collider.center = new Vector3(0f, enemyData.height, 0f);
+    }
+
+    void Start()
+    {
+        Bounds colliderBounds = collider.bounds;
+        Canvas canvas = transform.Find("HealthBar").GetComponentInChildren<Canvas>();
+
+        if (canvas.TryGetComponent(out RectTransform rectTransform))
+            rectTransform.position = new Vector3(colliderBounds.center.x - rectTransform.sizeDelta.x / 2f, 
+                colliderBounds.max.y + 0.2f, 
+                colliderBounds.center.z);
     }
 
     void Update()
