@@ -159,6 +159,10 @@ PrefabInstance:
       value: Demon
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 74d62211ec39f483f81f03b23ce93d97, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 74d62211ec39f483f81f03b23ce93d97, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 0}

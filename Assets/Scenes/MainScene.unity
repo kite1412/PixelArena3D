@@ -843,7 +843,7 @@ PrefabInstance:
       objectReference: {fileID: 330585545}
     - target: {fileID: -6558182057578081920, guid: 8df3b299afc9b4b4796d3e0cff265f52, type: 3}
       propertyPath: enemies.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -6558182057578081920, guid: 8df3b299afc9b4b4796d3e0cff265f52, type: 3}
       propertyPath: groundLayer.m_Bits
@@ -853,6 +853,10 @@ PrefabInstance:
       propertyPath: 'enemies.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: ff9331d9ba9b54313b74ddc66e7469eb, type: 2}
+    - target: {fileID: -6558182057578081920, guid: 8df3b299afc9b4b4796d3e0cff265f52, type: 3}
+      propertyPath: 'enemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 422ffdfd253984b3785d9ea414cb47d2, type: 2}
     - target: {fileID: 1353489173868150156, guid: 8df3b299afc9b4b4796d3e0cff265f52, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.11181

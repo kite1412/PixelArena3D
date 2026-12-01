@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AlienTall
+  m_Controller: {fileID: 9100000, guid: bbc8bd85ecfa448518597bc50cbb2ea1, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 9e33e34b11b7643a88479cb1ddc7c8a9, type: 2}
+    m_OverrideClip: {fileID: -3100369314251171874, guid: a7f12626d0dcd4238849e354aa5bb80a, type: 3}
+  - m_OriginalClip: {fileID: 7400000, guid: af75722bb51594eb883704ca1b0aa0d0, type: 2}
+    m_OverrideClip: {fileID: 2667949614841947897, guid: a7f12626d0dcd4238849e354aa5bb80a, type: 3}
+  - m_OriginalClip: {fileID: 7400000, guid: 7b9ec174d94fc4c07bb8c7440058c647, type: 2}
+    m_OverrideClip: {fileID: 278171248096860724, guid: a7f12626d0dcd4238849e354aa5bb80a, type: 3}
