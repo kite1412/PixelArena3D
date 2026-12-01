@@ -11,6 +11,7 @@ public class EnemyController : MonoBehaviour
 {
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
+    private static readonly int AttackedHash = Animator.StringToHash("Attacked");
 
     public EnemyData enemyData;
 
@@ -116,6 +117,9 @@ public class EnemyController : MonoBehaviour
 
     private void OnHealthChanged(float newHealth)
     {
+        if (newHealth > 0)
+            animator.SetTrigger(AttackedHash);
+
         if (healthBarFill != null)
             healthBarFill.fillAmount = newHealth / enemyData.health;
     }
