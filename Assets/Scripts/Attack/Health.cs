@@ -8,6 +8,7 @@ public class Health : MonoBehaviour
     private float currentHealth;
 
     public event Action<float> OnHealthChanged;
+    public event Action OnDeath;
 
     void Start()
     {
@@ -21,13 +22,7 @@ public class Health : MonoBehaviour
 
         if (currentHealth == 0)
         {
-            Die();
+            OnDeath?.Invoke();
         }
-    }
-
-    private void Die()
-    {
-        Debug.Log($"{gameObject.name} has died.");
-        Destroy(gameObject);
     }
 }

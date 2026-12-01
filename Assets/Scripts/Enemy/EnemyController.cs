@@ -12,6 +12,7 @@ public class EnemyController : MonoBehaviour
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
     private static readonly int AttackedHash = Animator.StringToHash("Attacked");
+    private static readonly int DeathHash = Animator.StringToHash("Death");
 
     public EnemyData enemyData;
 
@@ -38,6 +39,7 @@ public class EnemyController : MonoBehaviour
 
         navMeshAgent.stoppingDistance = attackController.attackData.range;
         health.MaxHealth = enemyData.health;
+        health.OnDeath += PlayDeathAnimation;
 
         collider.height = enemyData.height;
         collider.radius = enemyData.height;
@@ -115,6 +117,16 @@ public class EnemyController : MonoBehaviour
         OnDeath?.Invoke(this);
     }
 
+    public void FadeOutAndDestroy()
+    {
+        SkinnedMeshRenderer meshRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
+
+        StartCoroutine(AnimationUtil.FadeOut(meshRenderer, 1f, () =>
+        {
+            Destroy(gameObject);
+        }));
+    }
+
     private void OnHealthChanged(float newHealth)
     {
         if (newHealth > 0)
@@ -122,5 +134,10 @@ public class EnemyController : MonoBehaviour
 
         if (healthBarFill != null)
             healthBarFill.fillAmount = newHealth / enemyData.health;
+    }
+
+    private void PlayDeathAnimation()
+    {
+        animator.SetTrigger(DeathHash);
     }
 }

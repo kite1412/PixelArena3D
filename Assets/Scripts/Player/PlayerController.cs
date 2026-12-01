@@ -28,6 +28,8 @@ public class PlayerController : MonoBehaviour
         health = GetComponent<Health>();
         animator = GetComponentInChildren<Animator>();
 
+        health.OnDeath += OnDeath;
+
         if (Camera.main != null)
             cameraTransform = Camera.main.transform;
     }
@@ -132,5 +134,11 @@ public class PlayerController : MonoBehaviour
     {
         Debug.Log($"Player health changed: {newHealth}");
         GameManager.Instance.ChangePlayerHealth(newHealth);
+    }
+
+    private void OnDeath()
+    {
+        Debug.Log("Player has died.");
+        Destroy(gameObject);
     }
 }
