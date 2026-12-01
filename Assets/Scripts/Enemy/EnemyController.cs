@@ -54,7 +54,16 @@ public class EnemyController : MonoBehaviour
                 colliderBounds.max.y + 0.2f, 
                 colliderBounds.center.z);
 
-            healthBarFill = rectTransform.Find("Health").GetComponentInChildren<Image>();
+            healthBarFill = rectTransform.Find("Health").transform.Find("Fill").GetComponent<Image>();
+            healthBarFill.sprite = Sprite.Create(
+                Texture2D.whiteTexture,
+                new Rect(0, 0, 1, 1),
+                new Vector2(0f, 0f)
+            );
+
+            healthBarFill.type = Image.Type.Filled;
+            healthBarFill.fillMethod = Image.FillMethod.Horizontal;
+            healthBarFill.fillOrigin = (int)Image.OriginHorizontal.Right;
 
             health.OnHealthChanged += OnHealthChanged;
         }
@@ -108,15 +117,6 @@ public class EnemyController : MonoBehaviour
     private void OnHealthChanged(float newHealth)
     {
         if (healthBarFill != null)
-        {
-            float health = HealthBarUtil.UpdateHealthBar(newHealth, 
-                enemyData.health, 
-                healthBarFill.rectTransform.sizeDelta.x);
-
-            Vector2 newSize = healthBarFill.rectTransform.sizeDelta;
-            newSize.x = health;
-
-            healthBarFill.rectTransform.sizeDelta = newSize;
-        }
+            healthBarFill.fillAmount = newHealth / enemyData.health;
     }
 }

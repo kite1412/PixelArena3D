@@ -1065,8 +1065,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 478596443}
     m_Modifications:
     - target: {fileID: 2560058601477816447, guid: d60390af0bb5b4a5bb6681e257611bac, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2560058601477816447, guid: d60390af0bb5b4a5bb6681e257611bac, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2560058601477816447, guid: d60390af0bb5b4a5bb6681e257611bac, type: 3}
       propertyPath: m_SizeDelta.x
       value: 116
+      objectReference: {fileID: 0}
+    - target: {fileID: 2560058601477816447, guid: d60390af0bb5b4a5bb6681e257611bac, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6409766168815967789, guid: d60390af0bb5b4a5bb6681e257611bac, type: 3}
       propertyPath: m_Name

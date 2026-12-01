@@ -6,7 +6,6 @@ public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] EnemyData[] enemies;
     [SerializeField] private Transform target;
-    [SerializeField] private Camera mainCamera;
     [SerializeField] private float spawnInterval = 5.0f;
 
     [Header("Spawn Area Settings")]
@@ -88,7 +87,7 @@ public class EnemySpawner : MonoBehaviour
         Canvas canvas = enemy.transform.Find("HealthBar").GetComponentInChildren<Canvas>();
 
         canvas.renderMode = RenderMode.WorldSpace;
-        canvas.worldCamera = mainCamera;
+        canvas.worldCamera = Camera.main;
 
         return true;
     }
