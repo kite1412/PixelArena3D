@@ -24,6 +24,7 @@ public class EnemyController : MonoBehaviour
     private Canvas healthBarCanvas;
 
     private float nextAttackTime = 0f;
+    private bool isDeadPending = false;
     private Vector3 lastTargetDirection;
     private Image healthBarFill;
     public Vector3 targetPosition;
@@ -74,7 +75,7 @@ public class EnemyController : MonoBehaviour
 
     void Update()
     {
-        if (targetPosition == null) return;
+        if (targetPosition == null || isDeadPending) return;
 
         Vector3 currentPosition = transform.position;
 
@@ -120,6 +121,9 @@ public class EnemyController : MonoBehaviour
     public void FadeOutAndDestroy()
     {
         SkinnedMeshRenderer meshRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
+
+        isDeadPending = true;
+        healthBarCanvas.enabled = false;
 
         StartCoroutine(AnimationUtil.FadeOut(meshRenderer, 1f, () =>
         {
