@@ -13,12 +13,14 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float runSpeed = 4f;
     [SerializeField] private float rotationSpeed = 10f;
     [SerializeField] private float gravity = -9.81f;
+    [SerializeField] private DamagePopup damagePopupPrefab;
 
     private CharacterController controller;
     private AttackController attackController;
     private Health health;
     private Animator animator;
     private Transform cameraTransform;
+
     private float verticalVelocity;
 
     void Awake()
@@ -29,6 +31,7 @@ public class PlayerController : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
 
         health.OnDeath += OnDeath;
+        health.OnDamageTaken += ShowDamagePopup;
 
         if (Camera.main != null)
             cameraTransform = Camera.main.transform;
@@ -140,5 +143,18 @@ public class PlayerController : MonoBehaviour
     {
         Debug.Log("Player has died.");
         Destroy(gameObject);
+    }
+
+    private void ShowDamagePopup(float damage)
+    {
+        if (damagePopupPrefab == null) return;
+
+        Vector3 position = transform.position 
+            + controller.center 
+            + Vector3.up * (controller.height / 2f + 1f); // 1f accounts for character's excluded head height from the CharacterController
+
+        DamagePopup damagePopup = Instantiate(damagePopupPrefab, position, Quaternion.identity);
+
+        damagePopup.Initialize(damage);
     }
 }

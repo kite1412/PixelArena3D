@@ -15,6 +15,7 @@ public class EnemyController : MonoBehaviour
     private static readonly int DeathHash = Animator.StringToHash("Death");
 
     public EnemyData enemyData;
+    [SerializeField] private DamagePopup damagePopupPrefab;
 
     private Health health;
     private NavMeshAgent navMeshAgent;
@@ -22,8 +23,6 @@ public class EnemyController : MonoBehaviour
     private Animator animator;
     private CapsuleCollider collider;
     private Canvas healthBarCanvas;
-    private Canvas damagePopupCanvas;
-    private DamagePopup damagePopup;
 
     private float nextAttackTime = 0f;
     private bool isDeadPending = false;
@@ -39,7 +38,6 @@ public class EnemyController : MonoBehaviour
         attackController = GetComponent<AttackController>();
         animator = GetComponentInChildren<Animator>();
         collider = GetComponent<CapsuleCollider>();
-        damagePopup = GetComponentInChildren<DamagePopup>();
 
         navMeshAgent.stoppingDistance = attackController.attackData.range;
         health.MaxHealth = enemyData.health;
@@ -75,14 +73,7 @@ public class EnemyController : MonoBehaviour
             healthBarFill.fillOrigin = (int)Image.OriginHorizontal.Right;
 
             health.OnHealthChanged += OnHealthChanged;
-        }
-
-        damagePopupCanvas = transform.Find("DamagePopup").GetComponent<Canvas>();
-
-        if (damagePopupCanvas.TryGetComponent(out RectTransform damageRectTransform))
-            damageRectTransform.position = new Vector3(colliderBounds.center.x, 
-                colliderBounds.max.y + (healthBarCanvas != null ? 1.5f : 0.5f), 
-                colliderBounds.center.z);
+        }   
     }
 
     void Update()
@@ -159,7 +150,14 @@ public class EnemyController : MonoBehaviour
 
     private void ShowDamagePopup(float damage)
     {
-        if (damagePopup != null)
-            damagePopup.Initialize(damage);
+        if (damagePopupPrefab == null) return;
+
+        Vector3 position = new Vector3(collider.bounds.center.x, 
+            collider.bounds.max.y + (healthBarCanvas != null ? 1.5f : 0.5f), 
+            collider.bounds.center.z);
+
+        DamagePopup damagePopup = Instantiate(damagePopupPrefab, position, Quaternion.identity);
+
+        damagePopup.Initialize(damage);
     }
 }

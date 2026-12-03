@@ -28,8 +28,6 @@ public class DamagePopup : MonoBehaviour
 
             transform.position += deltaTime * moveSpeed * moveDirection;
 
-            Debug.Log($"Popup Position: {transform.position}");
-
             float alpha = 1f - elapsedTime / duration;
 
             damageText.color = new Color(
@@ -41,5 +39,7 @@ public class DamagePopup : MonoBehaviour
 
             yield return null;
         }
+
+        Destroy(this);
     }
 }
