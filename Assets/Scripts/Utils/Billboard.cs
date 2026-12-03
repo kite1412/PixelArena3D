@@ -12,6 +12,6 @@ public class Billboard : MonoBehaviour
     private void LateUpdate()
     {
         transform.rotation = Quaternion.LookRotation(
-            mainCamera.transform.position - transform.position);
+            transform.position - mainCamera.transform.position);
     }
 }

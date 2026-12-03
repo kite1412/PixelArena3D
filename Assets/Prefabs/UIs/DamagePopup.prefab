@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2012984638597311280}
   - component: {fileID: 1049184745908774974}
   - component: {fileID: 6040994726337955541}
+  - component: {fileID: -4181146644970095251}
   m_Layer: 0
   m_Name: DamagePopup
   m_TagString: Untagged
@@ -103,6 +104,21 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &-4181146644970095251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1654378136761249585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d6dac19bc3a94b59b079d0ce9b7d655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamagePopup
+  damageText: {fileID: 2124581751793060819}
+  duration: 2
+  moveSpeed: 1
 --- !u!1 &7180094416286444133
 GameObject:
   m_ObjectHideFlags: 0

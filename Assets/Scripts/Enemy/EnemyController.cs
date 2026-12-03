@@ -7,7 +7,6 @@ using UnityEngine.UI;
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(AttackController))]
 [RequireComponent(typeof(CapsuleCollider))]
-[RequireComponent(typeof(DamagePopup))]
 public class EnemyController : MonoBehaviour
 {
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
@@ -40,7 +39,7 @@ public class EnemyController : MonoBehaviour
         attackController = GetComponent<AttackController>();
         animator = GetComponentInChildren<Animator>();
         collider = GetComponent<CapsuleCollider>();
-        damagePopup = GetComponent<DamagePopup>();
+        damagePopup = GetComponentInChildren<DamagePopup>();
 
         navMeshAgent.stoppingDistance = attackController.attackData.range;
         health.MaxHealth = enemyData.health;
@@ -60,7 +59,7 @@ public class EnemyController : MonoBehaviour
 
         if (healthBarCanvas.TryGetComponent(out RectTransform rectTransform))
         {
-            rectTransform.position = new Vector3(colliderBounds.center.x - rectTransform.sizeDelta.x / 2f, 
+            rectTransform.position = new Vector3(colliderBounds.center.x + rectTransform.sizeDelta.x / 2f, 
                 colliderBounds.max.y + 0.2f, 
                 colliderBounds.center.z);
 

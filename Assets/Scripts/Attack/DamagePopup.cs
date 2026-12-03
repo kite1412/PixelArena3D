@@ -5,7 +5,7 @@ using UnityEngine;
 public class DamagePopup : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI damageText;
-    [SerializeField] private float duration = 2f;
+    [SerializeField] private float duration = 1f;
     [SerializeField] private float moveSpeed = 1f;
 
     private Vector3 moveDirection = Vector3.up;
@@ -27,6 +27,8 @@ public class DamagePopup : MonoBehaviour
             elapsedTime += deltaTime;
 
             transform.position += deltaTime * moveSpeed * moveDirection;
+
+            Debug.Log($"Popup Position: {transform.position}");
 
             float alpha = 1f - elapsedTime / duration;
 
