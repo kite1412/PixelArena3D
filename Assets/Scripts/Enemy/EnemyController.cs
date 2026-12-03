@@ -7,6 +7,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(AttackController))]
 [RequireComponent(typeof(CapsuleCollider))]
+[RequireComponent(typeof(DamagePopup))]
 public class EnemyController : MonoBehaviour
 {
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
@@ -22,6 +23,8 @@ public class EnemyController : MonoBehaviour
     private Animator animator;
     private CapsuleCollider collider;
     private Canvas healthBarCanvas;
+    private Canvas damagePopupCanvas;
+    private DamagePopup damagePopup;
 
     private float nextAttackTime = 0f;
     private bool isDeadPending = false;
@@ -37,6 +40,7 @@ public class EnemyController : MonoBehaviour
         attackController = GetComponent<AttackController>();
         animator = GetComponentInChildren<Animator>();
         collider = GetComponent<CapsuleCollider>();
+        damagePopup = GetComponent<DamagePopup>();
 
         navMeshAgent.stoppingDistance = attackController.attackData.range;
         health.MaxHealth = enemyData.health;
@@ -45,6 +49,8 @@ public class EnemyController : MonoBehaviour
         collider.height = enemyData.height;
         collider.radius = enemyData.height;
         collider.center = new Vector3(0f, enemyData.height, 0f);        
+
+        health.OnDamageTaken += ShowDamagePopup;
     }
 
     void Start()
@@ -71,6 +77,13 @@ public class EnemyController : MonoBehaviour
 
             health.OnHealthChanged += OnHealthChanged;
         }
+
+        damagePopupCanvas = transform.Find("DamagePopup").GetComponent<Canvas>();
+
+        if (damagePopupCanvas.TryGetComponent(out RectTransform damageRectTransform))
+            damageRectTransform.position = new Vector3(colliderBounds.center.x, 
+                colliderBounds.max.y + (healthBarCanvas != null ? 1.5f : 0.5f), 
+                colliderBounds.center.z);
     }
 
     void Update()
@@ -143,5 +156,11 @@ public class EnemyController : MonoBehaviour
     private void PlayDeathAnimation()
     {
         animator.SetTrigger(DeathHash);
+    }
+
+    private void ShowDamagePopup(float damage)
+    {
+        if (damagePopup != null)
+            damagePopup.Initialize(damage);
     }
 }
