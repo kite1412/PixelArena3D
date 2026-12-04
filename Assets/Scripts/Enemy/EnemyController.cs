@@ -24,7 +24,7 @@ public class EnemyController : MonoBehaviour
     private CapsuleCollider collider;
     private Canvas healthBarCanvas;
 
-    private float nextAttackTime = 0f;
+    private float lastAttackableTime = 0f;
     private bool isDeadPending = false;
     private Vector3 lastTargetDirection;
     private Image healthBarFill;
@@ -97,22 +97,21 @@ public class EnemyController : MonoBehaviour
 
         if (shouldMove)
         {
-            nextAttackTime = 0f;
+            lastAttackableTime = 0f;
             navMeshAgent.SetDestination(targetPosition);
         }
-        else
+        else if (attackController.CanAttack)
         {
-            if (nextAttackTime != 0f)
+            if (lastAttackableTime != 0f)
             {
-                if (Time.time >= nextAttackTime)
+                if (Time.time >= lastAttackableTime)
                 {
                     animator.SetTrigger(AttackHash);
                     attackController.ExecuteAttack(currentPosition + lastTargetDirection * navMeshAgent.stoppingDistance);
-                    nextAttackTime = Time.time + attackController.attackData.cooldown;
                 }
             }
             else
-                nextAttackTime = Time.time + attackController.attackData.cooldown;
+                lastAttackableTime = Time.time + attackController.attackData.cooldown;
         }
     }
 
