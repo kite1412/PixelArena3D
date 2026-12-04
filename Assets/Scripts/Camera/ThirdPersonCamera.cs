@@ -16,12 +16,6 @@ public class ThirdPersonCamera : MonoBehaviour
     private float yaw;
     private float pitch = 20f;
 
-    void Start()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
-
     void LateUpdate()
     {
         if (target == null) return;

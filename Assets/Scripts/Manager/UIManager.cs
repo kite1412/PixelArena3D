@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private Image healthBarFill;
+    [SerializeField] private GameObject pausePanel;
     
     private float initialHealthBarFillWidth;
 
@@ -13,7 +15,7 @@ public class UIManager : MonoBehaviour
 
         GameManager.Instance.OnPlayerHealthChanged += UpdateHealthBar;
     }
-
+    
     private void UpdateHealthBar(float newHealth)
     {
         Vector2 newSize = healthBarFill.rectTransform.sizeDelta;
@@ -24,5 +26,17 @@ public class UIManager : MonoBehaviour
         newSize.x = health;
 
         healthBarFill.rectTransform.sizeDelta = newSize;
+    }
+
+    public void PauseGame()
+    {
+        pausePanel.SetActive(true);
+        GameManager.Instance.PauseGame();
+    }
+
+    public void ResumeGame()
+    {
+        pausePanel.SetActive(false);
+        GameManager.Instance.ResumeGame();
     }
 }
