@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -9,8 +10,10 @@ public class GameManager : MonoBehaviour
     public float PlayerMaxHealth = 100;
     public float PlayerCurrentHealth { get; private set; }
     public bool IsPaused { get; private set; }
+    public int Score { get; private set; } = 0;
 
     public event Action<float> OnPlayerHealthChanged;
+    public event Action OnGameOver;
 
     void Awake()
     {
@@ -55,6 +58,23 @@ public class GameManager : MonoBehaviour
         IsPaused = false;
         Time.timeScale = 1f;
         LockCursor();
+    }
+
+    public void GameOver()
+    {
+        PauseGame();
+        OnGameOver?.Invoke();
+    }
+
+    public void AddScore(int points = 1)
+    {
+        Score += points;
+    }
+
+    public void RestartGame()
+    {
+        ResumeGame();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void LockCursor()

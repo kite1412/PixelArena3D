@@ -142,6 +142,7 @@ public class PlayerController : MonoBehaviour
     private void OnDeath()
     {
         Debug.Log("Player has died.");
+        GameManager.Instance.GameOver();
         Destroy(gameObject);
     }
 

@@ -111,5 +111,6 @@ public class EnemySpawner : MonoBehaviour
         enemyControllers.Remove(controller);
 
         controller.OnDeath -= OnEnemyDeath;
+        GameManager.Instance.AddScore();
     }
 }

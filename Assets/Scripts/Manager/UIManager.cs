@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -6,6 +7,7 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField] private Image healthBarFill;
     [SerializeField] private GameObject pausePanel;
+    [SerializeField] private GameObject gameOverPanel;
     
     private float initialHealthBarFillWidth;
 
@@ -14,6 +16,7 @@ public class UIManager : MonoBehaviour
         initialHealthBarFillWidth = healthBarFill.rectTransform.sizeDelta.x;
 
         GameManager.Instance.OnPlayerHealthChanged += UpdateHealthBar;
+        GameManager.Instance.OnGameOver += ShowGameOverPanel;
     }
     
     private void UpdateHealthBar(float newHealth)
@@ -38,5 +41,12 @@ public class UIManager : MonoBehaviour
     {
         pausePanel.SetActive(false);
         GameManager.Instance.ResumeGame();
+    }
+
+    public void ShowGameOverPanel()
+    {
+        gameOverPanel.transform.Find("FinalScore").GetComponent<TextMeshProUGUI>().text = 
+            "Final Score: " + GameManager.Instance.Score.ToString();
+        gameOverPanel.SetActive(true);
     }
 }
