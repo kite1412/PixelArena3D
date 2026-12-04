@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
 
     public event Action<float> OnPlayerHealthChanged;
     public event Action OnGameOver;
+    public event Action<int> OnScoreChanged;
 
     void Awake()
     {
@@ -69,6 +70,7 @@ public class GameManager : MonoBehaviour
     public void AddScore(int points = 1)
     {
         Score += points;
+        OnScoreChanged?.Invoke(Score);
     }
 
     public void RestartGame()

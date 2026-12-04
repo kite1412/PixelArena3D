@@ -116,17 +116,14 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    void OnDestroy()
-    {
-        OnDeath?.Invoke(this);
-    }
-
     public void FadeOutAndDestroy()
     {
         SkinnedMeshRenderer meshRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
 
         isDeadPending = true;
         healthBarCanvas.enabled = false;
+
+        OnDeath?.Invoke(this);
 
         StartCoroutine(AnimationUtil.FadeOut(meshRenderer, 1f, () =>
         {
