@@ -70,7 +70,7 @@ public class EnemyController : MonoBehaviour
 
             healthBarFill.type = Image.Type.Filled;
             healthBarFill.fillMethod = Image.FillMethod.Horizontal;
-            healthBarFill.fillOrigin = (int)Image.OriginHorizontal.Right;
+            healthBarFill.fillOrigin = (int)Image.OriginHorizontal.Left;
 
             health.OnHealthChanged += OnHealthChanged;
         }   
